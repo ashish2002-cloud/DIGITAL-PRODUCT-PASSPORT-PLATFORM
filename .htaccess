@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Route /api/* to api/index.php
+    RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+
+    # Route /passport/{id} to product_passport.php?id={id}
+    RewriteRule ^passport/([^/]+)$ product_passport.php?id=$1 [L,QSA]
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "^\.env|composer\.(json|lock)|schema.*\.sql$">
+    Require all denied
+</FilesMatch>
